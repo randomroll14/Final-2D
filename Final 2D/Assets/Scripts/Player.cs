@@ -10,13 +10,14 @@ public class Player : MonoBehaviour
     // Add member variables to store references to this GameObject's 
     //      Rigidbody, Animator, and SpriteRenderer.
     [SerializeField] Rigidbody2D _rigidbody2D;
+    [SerializeField] CapsuleCollider2D _capsuleCollider2D;
     [SerializeField] Animator _animator;
     [SerializeField] SpriteRenderer _spriteRenderer;
     [SerializeField] private float _speed;
     [SerializeField] private float _jump;
 
     private bool _facingLeft;
-    private bool _isGrounded;
+    [SerializeField] private bool _isGrounded;
 
     // ------------------------------------------------------------------------
     // Add a built-in UNITY METHOD that runs EVERY FRAME.
@@ -27,25 +28,31 @@ public class Player : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.A))
         {
-            transform.Translate(Vector3.left * _speed *  Time.deltaTime);
+            transform.Translate(Vector3.left * _speed * Time.deltaTime);
             _facingLeft = true;
+            _animator.SetBool("walking", true);
         }
         else if (Input.GetKey(KeyCode.D))
         {
             transform.Translate(Vector3.right * _speed * Time.deltaTime);
             _facingLeft = false;
+            _animator.SetBool("walking", true);
         }
-        if (Input.GetKey(KeyCode.W))
+        else
         {
-            if (_isGrounded)
-            {
-                transform.Translate(Vector3.up * _jump * Time.deltaTime);
-            }
+            _animator.SetBool("walking", false);
         }
+
+        if (Input.GetKey(KeyCode.W) && _isGrounded)
+        {
+            _rigidbody2D.linearVelocityY = _jump;
+        }
+
         if (Input.GetKey(KeyCode.Space))
         {
             Kick();
         }
+
         if (_facingLeft)
         {
             _spriteRenderer.flipX = true;
@@ -54,14 +61,27 @@ public class Player : MonoBehaviour
         {
             _spriteRenderer.flipX = false;
         }
+        _animator.SetBool("jumped", _rigidbody2D.linearVelocityY > 0.0f);
     }
+
 
     // ------------------------------------------------------------------------
     private void Kick()
     {
         // Set animation parameter.
-
+        if (!_animator.GetBool("kicked"))
+        {
+            _animator.SetTrigger("kicked");
+        }
         // Either activate left or right kick based on character facing
+        if (!_facingLeft)
+        {
+            transform.Find("KickHitboxRight").gameObject.SetActive(true);
+        }
+        else
+        {
+            transform.Find("KickHitboxLeft").gameObject.SetActive(true);
+        }
     }
 
     // ------------------------------------------------------------------------
@@ -71,10 +91,20 @@ public class Player : MonoBehaviour
     //      jump again.
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        
+        if (collision.transform.CompareTag("Platform") && (int)_rigidbody2D.linearVelocityY == 0)
+        {
+            _isGrounded = true;
+        }
+        else if (collision.transform.CompareTag("Ground"))
+        {
+            _isGrounded = true;
+        }
     }
     private void OnCollisionExit2D(Collision2D collision)
     {
-        
+        if (collision.transform.CompareTag("Ground") || collision.transform.CompareTag("Platform"))
+        {
+            _isGrounded = false;
+        }
     }
 }

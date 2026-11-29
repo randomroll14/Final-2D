@@ -13,6 +13,8 @@ public class GameController : MonoBehaviour
     //      that the player is required to kick.
     // This variable should be editable from the inspector.
 
+    [SerializeField] private List<GameObject> requiredKick;
+
     private int _commonPoints;
     private int _uncommonPoints;
     private int _rarePoints;
@@ -25,6 +27,7 @@ public class GameController : MonoBehaviour
         SetGameEnabled(false);
 
         // Tell the HUD what the required items are.
+        _hud.SetRequiredItems(requiredKick);
     }
 
     // ------------------------------------------------------------------------

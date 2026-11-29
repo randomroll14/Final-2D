@@ -1,7 +1,8 @@
 # GDIM 31 Final: 2D
 ## Devlogs
 ### Milestone 1
-TODO.
+I had a really odd technical problem when I was trying to figure out the collision of how I wanted the kicking to work. I created the two kicking hitboxes with Is Trigger checked off and I used OnTriggerEnter2D() to call the Kick() method method on the kickable object. However, when I kicked the objects, nothing happened.
+I used Debug.Log() to determine where the error was coming from. I started by putting a Debug.Log() inside of the OnTriggerEnter() inside the KickAttack script which printed when I collided with something with the kickable component, showing that the problem wasn't in there. I also looked back at MG6 to verify this, as it had similar code to the 2D final. Then I looked in the kickable script, where I realized that I used the AddForce() method to add the input force to the kickable object. Once I fixed that to change the linearVelocity.X or linearVelocity.Y, it worked out perfectly.
 
 ### Milestone 2
 TODO.

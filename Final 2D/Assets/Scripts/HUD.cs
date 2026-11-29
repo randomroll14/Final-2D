@@ -7,6 +7,7 @@ public class HUD : MonoBehaviour
     [SerializeField] private Transform _checklistParent;
     [SerializeField] private ChecklistItemUI _checklistItemPrefab;
     // Add member variables for all of the Text you'll need to update.
+    [SerializeField] private TextMeshProUGUI _timerText;
 
     private List<ChecklistItemUI> _checklistItems;
 
@@ -17,7 +18,11 @@ public class HUD : MonoBehaviour
         //      create a new ChecklistItemUI GameObject.
         // Set its parent to _checklistParent.
         // Use the correct method in ChecklistItemUI to setup its required item.
-        
+        foreach (GameObject item in items)
+        {
+            GameObject newChecklistItem = Instantiate(item, _checklistParent);
+            _checklistItemPrefab.SetItem(newChecklistItem);
+        }
     }
 
     // ------------------------------------------------------------------------
@@ -38,5 +43,6 @@ public class HUD : MonoBehaviour
     public void UpdateTimerText (float timeLeft)
     {
         // Update the timer text.
+        _timerText.text = timeLeft.ToString();
     }
 }
