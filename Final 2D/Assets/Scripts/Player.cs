@@ -26,13 +26,13 @@ public class Player : MonoBehaviour
     // Set animation parameters 
     public void Update()
     {
-        if (Input.GetKey(KeyCode.A))
+        if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))
         {
             transform.Translate(Vector3.left * _speed * Time.deltaTime);
             _facingLeft = true;
             _animator.SetBool("walking", true);
         }
-        else if (Input.GetKey(KeyCode.D))
+        else if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))
         {
             transform.Translate(Vector3.right * _speed * Time.deltaTime);
             _facingLeft = false;
@@ -43,7 +43,7 @@ public class Player : MonoBehaviour
             _animator.SetBool("walking", false);
         }
 
-        if (Input.GetKey(KeyCode.W) && _isGrounded)
+        if ((Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow)) && _isGrounded)
         {
             _rigidbody2D.linearVelocityY = _jump;
         }

@@ -9,7 +9,7 @@ public class HUD : MonoBehaviour
     // Add member variables for all of the Text you'll need to update.
     [SerializeField] private TextMeshProUGUI _timerText;
 
-    private List<ChecklistItemUI> _checklistItems;
+    private List<ChecklistItemUI> _checklistItems = new List<ChecklistItemUI>();
 
     // ------------------------------------------------------------------------
     public void SetRequiredItems (List<GameObject> items)
@@ -18,10 +18,12 @@ public class HUD : MonoBehaviour
         //      create a new ChecklistItemUI GameObject.
         // Set its parent to _checklistParent.
         // Use the correct method in ChecklistItemUI to setup its required item.
-        foreach (GameObject item in items)
+        for (int i = 0; i < items.Count; i++) 
         {
-            GameObject newChecklistItem = Instantiate(item, _checklistParent);
-            _checklistItemPrefab.SetItem(newChecklistItem);
+            ChecklistItemUI newChecklistItem = Instantiate(_checklistItemPrefab, _checklistParent);
+            newChecklistItem.SetItem(items[i]);
+            newChecklistItem.transform.Translate(Vector3.down * 130 * i);
+            _checklistItems.Add(newChecklistItem);
         }
     }
 
@@ -31,6 +33,15 @@ public class HUD : MonoBehaviour
         // Find the ChecklistItem in _checklistItems whose required item is the
         //      'item' input for this method.
         // Tell that item we found it!
+        foreach (var checklistItem in _checklistItems)
+        {
+            if (checklistItem._requiredItem == item)
+            {
+                checklistItem.FoundItem();
+                Debug.Log("found item:" + checklistItem._requiredItem);
+                return;
+            }
+        }
     }
 
     // ------------------------------------------------------------------------

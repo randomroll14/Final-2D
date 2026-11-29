@@ -27,6 +27,7 @@ public class Kickable : MonoBehaviour
         _rigidbody.linearVelocityX = force.x;
         _rigidbody.linearVelocityY = force.y;
         // Let the GameController know this object was kicked.
+        _gameController.Kicked(gameObject);
     }
 
     // ------------------------------------------------------------------------
