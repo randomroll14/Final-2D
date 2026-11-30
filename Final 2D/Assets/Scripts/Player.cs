@@ -48,9 +48,12 @@ public class Player : MonoBehaviour
             _rigidbody2D.linearVelocityY = _jump;
         }
 
-        if (Input.GetKey(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space))
         {
-            Kick();
+            if (!_animator.GetBool("kicked"))
+            {
+                Kick();
+            }
         }
 
         if (_facingLeft)
@@ -69,10 +72,7 @@ public class Player : MonoBehaviour
     private void Kick()
     {
         // Set animation parameter.
-        if (!_animator.GetBool("kicked"))
-        {
-            _animator.SetTrigger("kicked");
-        }
+        _animator.SetTrigger("kicked");
         // Either activate left or right kick based on character facing
         if (!_facingLeft)
         {
@@ -91,7 +91,7 @@ public class Player : MonoBehaviour
     //      jump again.
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.transform.CompareTag("Platform") && (int)_rigidbody2D.linearVelocityY == 0)
+        if (collision.transform.CompareTag("Platform") && _rigidbody2D.linearVelocityY >= -0.5f && _rigidbody2D.linearVelocityY < 0.5f)
         {
             _isGrounded = true;
         }

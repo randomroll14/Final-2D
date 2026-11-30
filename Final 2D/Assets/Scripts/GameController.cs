@@ -41,6 +41,8 @@ public class GameController : MonoBehaviour
 
             if (_timeRemaining <= 0)
             {
+                _timeRemaining = 0;
+                _hud.UpdateTimerText(_timeRemaining);
                 EndGame();
             }
         }
@@ -79,6 +81,7 @@ public class GameController : MonoBehaviour
         // Calculate the player's total points.
 
         // Tell the GameOverUI.
+        _gameOverUI.gameObject.SetActive(true);
     }
 
     // ------------------------------------------------------------------------

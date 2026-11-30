@@ -2782,7 +2782,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24.05
+  m_fontSize: 28.35
   m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3092,8 +3092,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0028748512, y: 0}
-  m_Size: {x: 1.1832514, y: 1.875}
+  m_Offset: {x: 0.006405592, y: -0.004640341}
+  m_Size: {x: 1.0533233, y: 1.8842807}
   m_Direction: 0
 --- !u!1 &657573721
 GameObject:
@@ -3560,7 +3560,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 26.05
+  m_fontSize: 29.5
   m_fontSizeBase: 40
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3697,7 +3697,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30.95
+  m_fontSize: 35.2
   m_fontSizeBase: 30
   m_fontWeight: 400
   m_enableAutoSizing: 1
