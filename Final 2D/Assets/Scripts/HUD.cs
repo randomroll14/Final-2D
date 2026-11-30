@@ -22,7 +22,7 @@ public class HUD : MonoBehaviour
         {
             ChecklistItemUI newChecklistItem = Instantiate(_checklistItemPrefab, _checklistParent);
             newChecklistItem.SetItem(items[i]);
-            newChecklistItem.transform.Translate(Vector3.down * 70 * i);
+            newChecklistItem.transform.Translate(Vector3.down * 90 * i);
             _checklistItems.Add(newChecklistItem);
         }
     }
