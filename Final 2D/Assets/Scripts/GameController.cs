@@ -79,8 +79,9 @@ public class GameController : MonoBehaviour
         SetGameEnabled(false);
 
         // Calculate the player's total points.
-
+        int finalPoints = _commonPoints + _uncommonPoints * 2 + _rarePoints * 3;
         // Tell the GameOverUI.
+        _gameOverUI.Activate(_commonPoints, _uncommonPoints, _rarePoints, finalPoints);
         _gameOverUI.gameObject.SetActive(true);
     }
 
@@ -100,9 +101,16 @@ public class GameController : MonoBehaviour
         // Use a switch statement.
         // Based on the rarity of the object kicked, change the number of points
         //      for that rarity category.
-
+        Rarity kickedRarity = kicked.GetComponent<Kickable>()._rarity;
+        switch (kickedRarity)
+        {
+            case Rarity.Common: _commonPoints++; break;
+            case Rarity.Uncommon: _uncommonPoints++; break;
+            case Rarity.Rare: _rarePoints++; break;
+        }
 
         // Tell the HUD what item was kicked, and how many points we now have.
         _hud.KickedItem(kicked);
+        _hud.UpdatePointsText(_commonPoints, _uncommonPoints, _rarePoints);
     }
 }

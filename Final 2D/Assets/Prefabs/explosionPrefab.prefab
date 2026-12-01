@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 183860395728267557}
   - component: {fileID: 7573357145708662501}
   - component: {fileID: 197102859837273008}
-  - component: {fileID: 4250939121000833892}
+  - component: {fileID: 7034896030723842593}
   m_Layer: 0
   m_Name: explosionPrefab
   m_TagString: Untagged
@@ -116,7 +116,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &4250939121000833892
+--- !u!114 &7034896030723842593
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -125,6 +125,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7599143970743709075}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a37a2f875a761480ebf53db7f582938c, type: 3}
+  m_Script: {fileID: 11500000, guid: bb9fc943b7a66e74ea7f151c5c0001ae, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TimedDestroy
+  m_EditorClassIdentifier: Assembly-CSharp::ExplosionScript
+  vfxLength: 0.9
+  _audioPrefab: {fileID: 6623625428057699620, guid: 6e6974566a3ccec4e8cf388e7ffe8584, type: 3}
+  explosionSFX: {fileID: 8300000, guid: fd882a714237e48e390b69123666090a, type: 3}
