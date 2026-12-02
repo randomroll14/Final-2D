@@ -6,7 +6,9 @@ I had a really odd technical problem when I was trying to figure out the collisi
 I used Debug.Log() to determine where the error was coming from. I started by putting a Debug.Log() inside of the OnTriggerEnter() inside the KickAttack script which printed when I collided with something with the kickable component, showing that the problem wasn't in there. I also looked back at MG6 to verify this, as it had similar code to the 2D final. Then I looked in the kickable script, where I realized that I used the AddForce() method to add the input force to the kickable object. Once I fixed that to change the linearVelocity.X or linearVelocity.Y, it worked out perfectly.
 
 ### Milestone 2
-TODO.
+I think the hardest technical problem that I had with milestone 2 was figuring out how to make the audio play on a game object that was destroying itself. The audioClip was not playing for the full time if it was attached to the explosionPrefab because the timedDestroy script destroyed the explosionPrefab before it was able to work. 
+
+What I was able to do was instantiate a new audioPrefab that plays the explosionSFX and has the timedDestroy method, with the length equal to the length of the audioClip. The explosion script now instantiates a new audioPrefab that gets the length of the clip and plays it. This makes it so that the clip is no longer tied to the length of the explosion script and now has its own individual timer.
 
 ## Playtesting Reports
 ### Milestone 1
@@ -18,7 +20,12 @@ this was fun! the jumping physics were so much faster than i expected so that wa
 
 ### Milestone 2
 #### Report 1
-TODO.
+appreciate your music choice lol, heres a couple of bugs i found:
+the explosion vfx and sfx dont play the full thing (animation clip or audio), they get cut off early
+the movement feels a bit sluggish at times, and i was able to jump off the side of a platform which probably shouldn't happen
+also for the double kick bug i was able to fix it by using Input.GetKeyDown(KeyCode.Space) rather than Input.GetKey(KeyCode.Space) so the kick only sets the trigger once every time you click space
+
+other than those, it seems pretty good!
 
 #### Report 2
 TODO.
