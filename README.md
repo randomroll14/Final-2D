@@ -28,7 +28,9 @@ also for the double kick bug i was able to fix it by using Input.GetKeyDown(KeyC
 other than those, it seems pretty good!
 
 #### Report 2
-TODO.
+this looks pretty good to me, i dont really have any notes! i wasn't able to see any errors, it looks like you got all the things in the rubric. after playing a couple of rounds i wasn't able to get the can't jump bug, so maybe it's fine? might just be a weird thing with the colliders though idk
+
+i think this is great!
 
 ## Open-Source Assets
 - [Interior sprites](https://rcpstd.itch.io/interior-tileset-asset-pack-16x16)
